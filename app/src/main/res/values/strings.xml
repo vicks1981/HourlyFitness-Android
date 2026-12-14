@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">HourlyFitness</string>
+    <string name="widget_name">HourlyFitness Progress</string>
+    <string name="widget_description">Track your daily rep goal, active streak, and next hourly exercise prompt.</string>
+</resources>
