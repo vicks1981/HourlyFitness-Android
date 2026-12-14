@@ -17,7 +17,7 @@ android {
   namespace = "com.hourlyfitness.app"
   compileSdk = 36
   defaultConfig {
-    applicationId = "com.hourlyfitness.app"
+    applicationId = "com.hourlyfitness.ap"
     minSdk = 28
     targetSdk = 36
     versionCode = 1

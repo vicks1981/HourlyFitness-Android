@@ -260,7 +260,7 @@ fun PaywallSheet(
                         context.startActivity(
                             Intent(
                                 Intent.ACTION_VIEW,
-                                Uri.parse("https://github.com/vicks1981/HourlyFitness/blob/main/docs/privacy-policy.md")
+                                Uri.parse("https://github.com/vicks1981/HourlyFitness-Android/blob/main/docs/privacy-policy.md")
                             )
                         )
                     }
