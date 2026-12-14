@@ -46,6 +46,7 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
 
     private val billingClient: BillingClient = BillingClient.newBuilder(context)
         .setListener(this)
+        .enableAutoServiceReconnection()
         .enablePendingPurchases(
             PendingPurchasesParams.newBuilder()
                 .enableOneTimeProducts()
@@ -158,9 +159,9 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
                 )
             )
             .build()
-        billingClient.queryProductDetailsAsync(inAppParams) { result, list ->
+        billingClient.queryProductDetailsAsync(inAppParams) { result, queryResult ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                val item = list.firstOrNull()
+                val item = queryResult.productDetailsList.firstOrNull()
                 lifetimeDetails = item
                 val formatted = item?.oneTimePurchaseOfferDetails?.formattedPrice
                 if (formatted != null) {
@@ -179,9 +180,9 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
                 )
             )
             .build()
-        billingClient.queryProductDetailsAsync(subsParams) { result, list ->
+        billingClient.queryProductDetailsAsync(subsParams) { result, queryResult ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                val item = list.firstOrNull()
+                val item = queryResult.productDetailsList.firstOrNull()
                 annualDetails = item
                 val formatted = item?.subscriptionOfferDetails
                     ?.firstOrNull()
