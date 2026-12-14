@@ -48,6 +48,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (app.settingsRepo.current.hasCompletedOnboarding) {
             app.scheduler.scheduleRollingPrompts(forceReschedule = false)
         }
+        refreshWidget()
     }
 
     fun completeOnboarding() {
